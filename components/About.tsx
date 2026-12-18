@@ -2,44 +2,30 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./About.module.css";
 
-const todo = [
-  { t: "Check pH + nutrients", done: true },
-  { t: "Harvest the Olmetie", done: true },
-  { t: "Pet the frenchie", done: false },
-  { t: "Deliver to Gran Seville", done: false },
+const facts = [
+  { n: "0", t: "Soil", d: "100% hydroponic" },
+  { n: "1", t: "In season", d: "Olmetie, available now" },
+  { n: "2", t: "On the way", d: "Thurinus and Rincon" },
 ];
 
 export default function About() {
   return (
-    <section id="about" className={`tex ${styles.section}`}>
-      <div className={styles.grid}>
-        <div className={styles.notes}>
-          <div className={styles.sticky} data-about-tag>
-            <i className="tape" style={{ top: -16, left: "50%", transform: "translateX(-50%) rotate(3deg)" }} />
-            <h2 className="display">Today on the farm</h2>
-            <ul>
-              {todo.map((item) => (
-                <li key={item.t} className={item.done ? styles.done : ""}>
-                  <span className={styles.box} />
-                  <span className="hand">{item.t}</span>
-                </li>
-              ))}
-            </ul>
+    <section id="about" className={styles.section}>
+      <div className={`wrap ${styles.grid}`}>
+        {/* the farm photo, framed like the logo badge with its ring text turning */}
+        <div className={styles.lens} data-about-visual>
+          <svg className={styles.ringText} viewBox="0 0 400 400" aria-hidden="true">
+            <defs><path id="ringPath" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" /></defs>
+            <text><textPath href="#ringPath">Hydroponically grown · Cabuyao, Laguna · Est. 2024 · </textPath></text>
+          </svg>
+          <div className={styles.photo}>
+            <Image src="/assets/our-story.jpg" alt="Inside the Jada's Greens hydroponic farm" fill sizes="(max-width: 900px) 70vw, 420px" style={{ objectFit: "cover" }} />
           </div>
-
-          <figure className={styles.polaroid} data-about-visual>
-            <i className="tape" style={{ top: -14, left: 40, width: 90, transform: "rotate(-12deg)" }} />
-            <div className={styles.ph}>
-              <Image src="/assets/our-story.jpg" alt="Inside the Jada's Greens hydroponic farm" fill sizes="280px" style={{ objectFit: "cover" }} />
-            </div>
-            <figcaption className="hand">our backyard farm, Cabuyao</figcaption>
-          </figure>
+          <span className={`hand ${styles.caption}`}>our backyard farm,<br />Cabuyao</span>
         </div>
 
-        <div className={styles.kraft}>
-          <i className="tape" style={{ top: -14, right: "12%", transform: "rotate(-6deg)" }} />
-          <i className="tape" style={{ top: -14, left: "8%", transform: "rotate(8deg)" }} />
-          <span className="kicker">01 — Our Story</span>
+        <div className={styles.copy}>
+          <p className="eyebrow" data-about-tag>Our story</p>
           <h2 className={`display ${styles.h2}`} data-about-h2>
             <span className={styles.lineWrap}><span className={styles.line} data-about-line>A small farm,</span></span>
             <span className={styles.lineWrap}><span className={styles.line} data-about-line>a big crunch.</span></span>
@@ -58,9 +44,19 @@ export default function About() {
             And yes — that little french bulldog on our logo is real. He supervises every harvest.
           </p>
           <p className={`hand ${styles.sig}`} data-about-p>— Jada &amp; the Greens crew</p>
-          <div className="cta-row" style={{ marginTop: 24 }} data-about-cta>
-            <Link className="pill dark" href="#order"><span className="dot" />Get a Bundle</Link>
-            <Link className="pill ghost" href="#how">See How We Grow</Link>
+
+          <ul className={styles.facts}>
+            {facts.map((f) => (
+              <li key={f.t} data-stat>
+                <span className={styles.num}>{f.n}</span>
+                <span><b>{f.t}</b><small>{f.d}</small></span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="cta-row" style={{ marginTop: 30 }} data-about-cta>
+            <Link className="pill dark" href="#order"><span className="dot" />Get a bundle</Link>
+            <Link className="pill ghost" href="#how">See how we grow</Link>
           </div>
         </div>
       </div>

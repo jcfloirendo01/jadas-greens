@@ -1,12 +1,11 @@
-/* sticker-style cursor: a yellow dot with a forest rim, trailed by a dashed ring.
-   Both carry a contrasting edge so they read on lime and on forest sections. */
+/* cursor: an olive dot inside a thin lettuce ring, like the badge */
 .dot {
   position: fixed;
   top: 0; left: 0;
   width: 10px; height: 10px;
   border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: 0 0 0 2px var(--forest);
+  background: var(--olive);
+  box-shadow: 0 0 0 2px var(--white);
   pointer-events: none;
   z-index: 9999;
   transform: translate(-100px, -100px);
@@ -17,8 +16,8 @@
   top: 0; left: 0;
   width: 40px; height: 40px;
   border-radius: 50%;
-  border: 2px dashed var(--forest);
-  box-shadow: 0 0 0 2px #b6fe0080;
+  border: 2px solid var(--olive);
+  box-shadow: 0 0 0 2px #fffef780;
   pointer-events: none;
   z-index: 9998;
   transform: translate(-100px, -100px);
@@ -28,8 +27,7 @@
 .ring.grow {
   width: 60px;
   height: 60px;
-  border-style: solid;
-  background: #ffdc1355;
+  background: #89c53f55;
 }
 
 @media (hover: none), (pointer: coarse) {

@@ -1,47 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./Nav.module.css";
 
 const links = [
-  { href: "#about", label: "Farm" },
+  { href: "#about", label: "Our farm" },
   { href: "#varieties", label: "Lettuce" },
-  { href: "#how", label: "How We Grow" },
+  { href: "#how", label: "How we grow" },
   { href: "#delivery", label: "Delivery" },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <>
-      {/* top-left note: dashed rule + small caps, as on Jada's Bites */}
-      <div className={`${styles.topNote} ${scrolled ? styles.hide : ""}`}>
-        Hydroponic lettuce,<br />grown in Cabuyao, Laguna
-        <a href="tel:09760920033" className={styles.phone}>Call 0976 092 0033</a>
-      </div>
-
-      {/* hanging paper tag, top right */}
-      <Link href="#order" className={styles.tag} aria-label="Order lettuce">
-        Order<span className={styles.tagDot}>₱40</span>
+    <nav className={`${styles.bar} ${scrolled ? styles.scrolled : ""} ${open ? styles.open : ""}`} aria-label="Main">
+      <Link href="#" className={styles.brand} aria-label="Jada's Greens, back to top" onClick={() => setOpen(false)}>
+        <Image src="/assets/logo-circle.png" alt="" width={44} height={44} priority />
+        <span className={styles.name}>Jada&apos;s Greens</span>
       </Link>
 
-      {/* floating pill dock, bottom centre */}
-      <nav className={styles.dock} aria-label="Sections">
-        <Link href="#" className={styles.home} aria-label="Back to top">JG</Link>
+      <div className={styles.links}>
         {links.map((l) => (
-          <Link key={l.href} href={l.href}>{l.label}</Link>
+          <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
-        <Link href="#order" className={styles.order}>Order</Link>
-      </nav>
-    </>
+      </div>
+
+      <div className={styles.right}>
+        <Link href="#order" className={styles.order} onClick={() => setOpen(false)}>Order · ₱40</Link>
+        <button className={styles.menu} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <span /><span />
+        </button>
+      </div>
+    </nav>
   );
 }

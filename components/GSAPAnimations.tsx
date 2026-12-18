@@ -9,160 +9,84 @@ export default function GSAPAnimations() {
   useEffect(() => {
     // Synced with PageTransition curtain reveal (~1.2s + 0.15s delay)
     const heroDelay = 1.0;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-
-      // ——— HERO (entrance on page load) ———
-      const heroTl = gsap.timeline({ delay: heroDelay });
-
-      heroTl
-        .fromTo(
-          "[data-hero-eyebrow]",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          0
-        )
-        .fromTo(
-          "[data-hero-line]",
-          { y: "105%" },
-          { y: "0%", duration: 1.0, ease: "power4.out", stagger: 0.1 },
-          0.2
-        )
-        .fromTo(
-          "[data-hero-desc]",
-          { opacity: 0, y: 28 },
-          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          0.65
-        )
-        .fromTo(
-          "[data-hero-cta]",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
-          0.82
-        )
-        .fromTo(
-          "[data-hero-meta]",
-          { opacity: 0, scale: 0.6 },
-          { clearProps: "transform", opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)", stagger: 0.08 },
-          0.9
-        )
-        .fromTo(
-          "[data-hero-card]",
-          { opacity: 0, yPercent: 40, rotation: -12 },
-          { clearProps: "transform", opacity: 1, yPercent: 0, rotation: 0, duration: 1.2, ease: "back.out(1.4)" },
-          0.5
-        )
-        .fromTo(
-          "[data-hero-bubble]",
-          { scale: 0, opacity: 0 },
-          { clearProps: "transform", scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)", stagger: 0.14 },
-          0.95
+      // reveal helper: fade + rise when the element scrolls into view
+      const rise = (sel: string, opts: gsap.TweenVars = {}, start = "top 85%") =>
+        gsap.utils.toArray<HTMLElement>(sel).forEach((el) =>
+          gsap.fromTo(el, { opacity: 0, y: 34 }, {
+            opacity: 1, y: 0, duration: 0.8, ease: "power3.out", clearProps: "transform",
+            scrollTrigger: { trigger: el, start }, ...opts,
+          })
         );
 
-      // ——— ABOUT ———
-      gsap.fromTo(
-        "[data-about-tag]",
-        { opacity: 0, x: -24 },
-        { clearProps: "transform",
-          opacity: 1, x: 0, duration: 0.7, ease: "power3.out",
-          scrollTrigger: { trigger: "[data-about-tag]", start: "top 85%" },
-        }
-      );
+      // ——— HERO: copy slides up, rings rise one after another, lettuce and badges pop ———
+      gsap.timeline({ delay: heroDelay })
+        .fromTo("[data-hero-eyebrow]", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0)
+        .fromTo("[data-hero-line]", { y: "105%" }, { y: "0%", duration: 1.0, ease: "power4.out", stagger: 0.1 }, 0.15)
+        .fromTo("[data-hero-desc]", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.55)
+        .fromTo("[data-hero-cta]", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.7)
+        .fromTo("[data-ring]", { yPercent: 40 }, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.09, clearProps: "transform" }, 0.2)
+        .fromTo("[data-hero-head]", { opacity: 0, y: 120, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "back.out(1.5)", clearProps: "transform" }, 0.6)
+        .fromTo("[data-hero-badge]", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(2)", stagger: 0.12, clearProps: "transform" }, 0.95);
 
-      gsap.fromTo(
-        "[data-about-line]",
-        { y: "105%" },
-        {
-          y: "0%", duration: 1.0, ease: "power4.out", stagger: 0.1,
-          scrollTrigger: { trigger: "[data-about-h2]", start: "top 80%" },
-        }
-      );
+      // ——— STORY ———
+      gsap.fromTo("[data-about-visual]", { opacity: 0, scale: 0.8, rotate: -20 }, {
+        opacity: 1, scale: 1, rotate: 0, duration: 1.2, ease: "back.out(1.3)", clearProps: "transform",
+        scrollTrigger: { trigger: "[data-about-visual]", start: "top 80%" },
+      });
+      gsap.fromTo("[data-about-line]", { y: "105%" }, {
+        y: "0%", duration: 1.0, ease: "power4.out", stagger: 0.1,
+        scrollTrigger: { trigger: "[data-about-h2]", start: "top 82%" },
+      });
+      rise("[data-about-tag]");
+      rise("[data-about-p]", { duration: 0.7 }, "top 90%");
+      rise("[data-stat]", { duration: 0.6 }, "top 92%");
+      rise("[data-about-cta]", {}, "top 92%");
 
-      gsap.fromTo(
-        "[data-about-p]",
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.12,
-          scrollTrigger: { trigger: "[data-about-p]", start: "top 88%" },
-        }
-      );
+      // ——— LETTUCE: pinned sideways scroll on wide screens ———
+      rise("[data-variety-head]");
+      if (!reduce) {
+        const mm = gsap.matchMedia();
+        mm.add("(min-width: 901px)", () => {
+          const track = document.querySelector<HTMLElement>("[data-variety-track]");
+          const pin = document.querySelector<HTMLElement>("[data-variety-pin]");
+          if (!track || !pin) return;
+          const distance = () => track.scrollWidth - window.innerWidth;
+          gsap.to(track, {
+            x: () => -distance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: pin, start: "top top", end: () => "+=" + distance(),
+              pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+            },
+          });
+        });
+      }
 
-      gsap.fromTo(
-        "[data-about-visual]",
-        { opacity: 0, scale: 0.88 },
-        { clearProps: "transform",
-          opacity: 1, scale: 1, duration: 1.1, ease: "power3.out",
-          scrollTrigger: { trigger: "[data-about-visual]", start: "top 78%" },
-        }
-      );
+      // ——— PRICING: packets drop in ———
+      rise("[data-price-copy]");
+      gsap.fromTo("[data-packet]", { opacity: 0, y: -80, rotate: 0 }, {
+        opacity: 1, y: 0, duration: 1, ease: "bounce.out", stagger: 0.18, clearProps: "transform",
+        scrollTrigger: { trigger: "[data-packet]", start: "top 85%" },
+      });
 
-      gsap.fromTo(
-        "[data-about-cta]",
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1, y: 0, duration: 0.6,
-          scrollTrigger: { trigger: "[data-about-cta]", start: "top 90%" },
-        }
-      );
+      // ——— HOW WE GROW: the stem grows with the scroll, leaves sprout ———
+      rise("[data-process-head]");
+      gsap.fromTo("[data-stem]", { scaleY: 0 }, {
+        scaleY: 1, ease: "none",
+        scrollTrigger: { trigger: "[data-stem-wrap]", start: "top 70%", end: "bottom 70%", scrub: true },
+      });
+      gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el, i) => {
+        gsap.fromTo(el, { opacity: 0, x: i % 2 ? 60 : -60, scale: 0.85 }, {
+          opacity: 1, x: 0, scale: 1, duration: 0.9, ease: "back.out(1.6)", clearProps: "transform",
+          scrollTrigger: { trigger: el, start: "top 80%" },
+        });
+      });
 
-      // ——— STATS ———
-      gsap.fromTo(
-        "[data-stat]",
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.1,
-          scrollTrigger: { trigger: "[data-stat]", start: "top 85%" },
-        }
-      );
-
-      // ——— VARIETIES ———
-      gsap.fromTo(
-        "[data-variety-head]",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.8,
-          scrollTrigger: { trigger: "[data-variety-head]", start: "top 85%" },
-        }
-      );
-
-      gsap.fromTo(
-        "[data-variety-card]",
-        { opacity: 0, y: 64 },
-        { clearProps: "transform",
-          opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.15,
-          scrollTrigger: { trigger: "[data-variety-card]", start: "top 82%" },
-        }
-      );
-
-      // ——— PROCESS ———
-      gsap.fromTo(
-        "[data-process-head]",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.8,
-          scrollTrigger: { trigger: "[data-process-head]", start: "top 85%" },
-        }
-      );
-
-      gsap.fromTo(
-        "[data-step]",
-        { opacity: 0, y: 60, scale: 0.9 },
-        { clearProps: "transform",
-          opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "back.out(1.4)", stagger: 0.1,
-          scrollTrigger: { trigger: "[data-step]", start: "top 82%" },
-        }
-      );
-
-      // ——— MARQUEE ———
-      gsap.fromTo(
-        "[data-marquee]",
-        { opacity: 0 },
-        {
-          opacity: 1, duration: 0.8,
-          scrollTrigger: { trigger: "[data-marquee]", start: "top 92%" },
-        }
-      );
-
+      // ——— ORDER ———
+      rise("[data-order-in]");
     });
 
     return () => ctx.revert();

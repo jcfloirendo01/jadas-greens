@@ -1,83 +1,70 @@
-.section { padding: 22vh 0 10vh; position: relative; }
-.note { font-size: 24px; transform: rotate(-6deg); text-align: center; margin: 0 0 10px; line-height: 1.15; }
+.section { background: var(--mist); padding: 60px 0 0; overflow: hidden; }
+.intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.note { margin: 0 0 12px; rotate: -3deg; }
 
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 34px; }
+.pin { height: 100vh; min-height: 640px; display: flex; align-items: center; }
+.track { display: flex; height: 100%; will-change: transform; }
+
+.panel {
+  position: relative; flex: 0 0 100vw; height: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 5vw;
+  padding: 90px 8vw 50px;
+}
+/* the variety's name, huge, behind the lettuce */
+.giant {
+  position: absolute; left: 50%; top: 50%; translate: -50% -55%;
+  font-size: clamp(120px, 24vw, 400px); letter-spacing: -.05em; white-space: nowrap;
+  color: var(--olive); opacity: .1; pointer-events: none; user-select: none;
+}
+
+.art { position: relative; z-index: 1; display: grid; justify-items: center; gap: 22px; }
+.disc {
+  position: relative; width: min(46vh, 34vw, 460px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--disc);
+  box-shadow: 0 0 0 10px var(--mist), 0 0 0 13px var(--olive);
+}
+.shot { padding: 8%; opacity: 0; transform: scale(.85) rotate(-8deg); transition: opacity .45s, transform .6s var(--spring); }
+.on { opacity: 1; transform: none; }
+
+.tag {
+  position: absolute; z-index: 2; top: -4%; right: -6%; width: 104px; height: 104px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; padding: 14px;
+  background: var(--olive); color: var(--white);
+  font-family: var(--f-display), serif; font-weight: 900; font-size: 22px; line-height: .95; rotate: 12deg;
+  box-shadow: inset 0 0 0 5px var(--olive), inset 0 0 0 7px var(--white);
+}
+.soon { background: var(--white); color: var(--olive); box-shadow: inset 0 0 0 5px var(--white), inset 0 0 0 7px var(--olive), 0 0 0 2px var(--olive); }
+
+.thumbs { display: flex; gap: 10px; }
+.thumb {
+  width: 58px; height: 58px; border-radius: 50%; padding: 4px; border: 0; cursor: pointer;
+  background: var(--white); box-shadow: inset 0 0 0 2px var(--rule);
+  transition: transform .35s var(--spring), box-shadow .2s;
+}
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb:hover { transform: translateY(-4px); }
+.thumbOn { box-shadow: inset 0 0 0 3px var(--olive); }
+
 .card {
-  position: relative; background: #fffdf6; color: var(--forest);
-  padding: 22px 22px 20px; border-radius: 6px;
-  box-shadow: 0 2px 0 #0000000d, 0 18px 34px -12px #01390055;
-  transform: rotate(var(--tilt, 0deg));
-  transition: transform .5s var(--wave), box-shadow .4s;
-  display: flex; flex-direction: column;
+  position: relative; z-index: 1; max-width: 500px;
+  background: var(--white); border-radius: 28px; padding: 34px 34px 28px;
+  box-shadow: inset 0 0 0 6px var(--white), inset 0 0 0 8px var(--olive);
 }
-.card:hover { transform: rotate(0) translateY(-10px); box-shadow: 0 2px 0 #0000000d, 0 34px 50px -14px #01390077; }
+.name { font-size: clamp(54px, 6vw, 96px); margin: 14px 0 4px; }
+.latin { display: block; font-style: italic; color: var(--ink-soft); margin-bottom: 14px; }
+.card p { margin: 0 0 22px; color: var(--ink-soft); }
+.meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 2px solid var(--olive); padding-top: 14px; }
+.price { font-weight: 700; }
+.avail { font-size: 12px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; align-self: center; }
 
-/* art area: lettuce cut-outs on a soft lime disc */
-.img { aspect-ratio: 1; position: relative; margin: 6px 4px 10px; }
-.img::before {
-  content: ""; position: absolute; inset: 9%; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #e9ffb0 0%, var(--lime) 70%);
-  box-shadow: inset 0 -10px 24px #01390022;
-}
-.red::before { background: radial-gradient(circle at 40% 35%, #ffd7c9 0%, #f2a08a 75%); }
-.greenVariant::before { background: radial-gradient(circle at 40% 35%, #f0ffd0 0%, #c9ec7a 75%); }
-
-/* In-season sticker and coming-soon stamp */
-.fave { position: absolute; top: -6px; right: -6px; z-index: 10; width: 84px; height: 84px; font-size: 18px; padding: 10px; }
-.stamp {
-  position: absolute; top: 4px; left: 0; z-index: 10;
-  font-size: 22px; line-height: .9; color: var(--forest);
-  border: 3px solid var(--forest); border-radius: 10px; padding: 8px 12px 6px;
-  transform: rotate(-8deg); background: #fffdf6cc;
-}
-
-/* Card body */
-.body { flex: 1; display: flex; flex-direction: column; }
-.attrs { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-.name { font-family: var(--f-display), sans-serif; font-weight: 900; font-size: 44px; margin: 4px 0 2px; text-transform: uppercase; line-height: .9; }
-.latin { font-family: var(--f-hand), cursive; font-size: 17px; }
-.body p { font-size: 14px; line-height: 1.45; margin: 10px 0 0; opacity: .8; }
-.meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; }
-.price { font-family: var(--f-display), sans-serif; font-weight: 900; font-size: 26px; text-transform: uppercase; line-height: 1; }
-.avail { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px; border: 1.5px solid var(--forest); white-space: nowrap; }
-.card:first-child .avail { background: var(--forest); color: var(--lime); }
-
-/* Carousel */
-.carousel { position: absolute; inset: 0; overflow: hidden; }
-.carouselTrack { display: flex; height: 100%; transition: transform .6s var(--wave); }
-.carouselSlide { position: relative; min-width: 100%; height: 100%; flex-shrink: 0; }
-.carouselSlide img { padding: 14%; filter: drop-shadow(0 12px 14px #01390040); transition: transform .8s var(--wave); }
-.card:hover .carouselSlide img { transform: rotate(10deg) scale(1.05); }
-
-.carouselNav {
-  position: absolute; bottom: 0; left: 0; right: 0; z-index: 8;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.carouselDots { display: flex; gap: 6px; align-items: center; }
-.carouselDot {
-  height: 9px; width: 9px; border-radius: 99px;
-  background: var(--forest); opacity: .3;
-  cursor: pointer; border: none; padding: 0;
-  transition: width .3s var(--wave), opacity .3s;
-}
-.dotActive { opacity: 1; width: 24px; }
-
-.carouselBtns { display: flex; gap: 8px; }
-.carouselBtn {
-  width: 40px; height: 40px; border-radius: 50%; border: 0;
-  background: var(--forest); color: var(--lime);
-  display: grid; place-items: center; cursor: pointer;
-  box-shadow: 0 3px 0 #00000030;
-  transform: rotate(-7deg);
-  transition: transform .35s var(--wave);
-}
-.carouselBtn + .carouselBtn { transform: rotate(6deg); }
-.carouselBtn:hover { transform: rotate(0) scale(1.1); }
-.carouselBtn:active { transform: scale(.88); }
-.carouselBtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-
-@media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) {
-  .grid { grid-template-columns: 1fr; gap: 52px; }
-  .name { font-size: 38px; }
+/* phones and tablets: a swipeable row instead of the pinned scroll */
+@media (max-width: 900px) {
+  .pin { height: auto; min-height: 0; display: block; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 30px 0 70px; }
+  .pin::-webkit-scrollbar { display: none; }
+  .track { height: auto; gap: 16px; padding: 0 6vw; width: max-content; }
+  .panel { flex: 0 0 86vw; height: auto; grid-template-columns: 1fr; gap: 26px; padding: 40px 0 0; scroll-snap-align: center; }
+  .giant { top: 22%; font-size: 30vw; }
+  .disc { width: min(64vw, 320px); }
+  .tag { width: 84px; height: 84px; font-size: 18px; }
+  .card { padding: 26px 22px 22px; }
 }

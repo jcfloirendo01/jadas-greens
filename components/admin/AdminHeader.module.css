@@ -46,7 +46,7 @@
 .divider {
   width: 2px;
   height: 28px;
-  background: #01390033;
+  background: #3c411833;
 }
 
 .user {
@@ -67,7 +67,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transform: rotate(-6deg);
+
 }
 
 .userInfo { display: flex; flex-direction: column; }

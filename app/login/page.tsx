@@ -29,10 +29,9 @@ export default function LoginPage() {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
-        <i className="tape" style={{ top: -15, left: "50%", transform: "translateX(-50%) rotate(-3deg)" }} />
         <Image className={styles.logo} src="/assets/logo-circle.png" alt="Jada's Greens" width={96} height={96} priority />
         <h1 className={`display ${styles.h1}`}>Admin login</h1>
-        <p className={`hand ${styles.sub}`}>Jada&apos;s Greens CRM</p>
+        <p className={`eyebrow ${styles.sub}`}>Jada&apos;s Greens CRM</p>
         <form onSubmit={handleLogin} className={styles.form}>
           <div className={styles.field}>
             <label>Email</label>
@@ -44,7 +43,7 @@ export default function LoginPage() {
           </div>
           {error && <p className={styles.error}>{error}</p>}
           <button type="submit" className={`pill dark ${styles.btn}`} disabled={loading}>
-            {loading ? "Signing in…" : "Sign In"}
+            {loading ? "Signing in…" : "Sign in"}
           </button>
         </form>
       </div>

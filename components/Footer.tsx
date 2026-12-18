@@ -4,7 +4,7 @@ import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <footer className={`band band-forest ${styles.footer}`}>
+    <footer className={styles.footer}>
       <div className="wrap">
         <h2 className={`display ${styles.huge}`}>Jada&apos;s Greens</h2>
         <div className={styles.grid}>
@@ -13,11 +13,11 @@ export default function Footer() {
             <p>A small hydroponic lettuce farm in Cabuyao, Laguna. Hydroponically grown, family run, and supervised by one very dedicated french bulldog. Est. 2024.</p>
           </div>
           <div className={styles.colVisit}>
-            <h3 className="display">Visit</h3>
+            <h3>Visit</h3>
             <p className={styles.visitPara}>Block 10B Lot 7, Almeria St., Gran Seville, Banlic, Cabuyao, Laguna, Philippines</p>
           </div>
           <div className={styles.colContact}>
-            <h3 className="display">Contact</h3>
+            <h3>Contact</h3>
             <ul>
               <li><Link href="tel:09760920033">0976 092 0033</Link></li>
               <li>
@@ -31,7 +31,7 @@ export default function Footer() {
             </ul>
           </div>
           <div className={styles.colSite}>
-            <h3 className="display">Site</h3>
+            <h3>Site</h3>
             <ul>
               <li><Link href="#about">Our Farm</Link></li>
               <li><Link href="#varieties">Lettuce</Link></li>

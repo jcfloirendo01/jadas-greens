@@ -1,34 +1,33 @@
-.section { padding: 22vh 0 26vh; z-index: 4; overflow-x: clip; }
-.head { text-align: center; position: relative; }
-.head :global(.kicker) { justify-content: center; }
-.note { font-size: 24px; margin: 18px 0 0; transform: rotate(-4deg); }
+.section { background: var(--olive); color: var(--white); overflow: hidden; }
+.head { text-align: center; margin-bottom: 80px; }
+.head :global(.eyebrow) { color: var(--sage); }
+.note { color: var(--lettuce); margin: 14px 0 0; rotate: -3deg; }
 
-.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 60px 3vw; max-width: 1300px; margin: 10vh auto 0; }
-.step { grid-column: span 2; }
-.step:nth-child(4) { grid-column: 2 / span 2; }
-.step {
-  position: relative; padding: 40px 30px 40px;
-  transform: rotate(var(--r, 0deg));
-  background-color: var(--kraft); color: var(--kraft-ink);
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .8  0 0 0 9 -6.2'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .16  0 0 0 0 .03  0 0 0 1.4 -.55'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
-  box-shadow: 0 24px 40px #0007, inset 0 0 0 1px #8a5a2433, inset 0 0 50px #6b3d0540;
-  transition: transform .5s var(--wave);
-}
-.step:hover { transform: rotate(0) translateY(-8px); }
-.num { font-family: var(--f-display), sans-serif; font-weight: 900; font-size: 100px; line-height: .8; color: var(--forest); }
-.stepTitle { font-family: var(--f-display), sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .9; margin: 14px 0 10px; color: var(--forest); }
-.step p { margin: 0; font-size: 15.5px; line-height: 1.5; font-weight: 500; color: #3b2000; }
+.timeline { position: relative; max-width: 1040px; margin: 0 auto; }
+.stem { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; border-radius: 6px; background: var(--olive-2); }
+.stem i { position: absolute; inset: 0; border-radius: 6px; background: var(--lettuce); transform-origin: top; }
 
-@media (max-width: 1000px) {
-  .steps { grid-template-columns: 1fr 1fr; gap: 54px 24px; }
-  .step, .step:nth-child(4) { grid-column: auto; }
-  .step:last-child { grid-column: 1 / -1; max-width: 480px; justify-self: center; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; }
+.step { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.node {
+  position: absolute; left: 50%; top: 34px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+  background: var(--lettuce); box-shadow: 0 0 0 6px var(--olive), 0 0 0 8px var(--lettuce);
 }
-@media (max-width: 600px) {
-  .steps { grid-template-columns: 1fr; }
-  .step { padding: 30px 24px; }
-  .num { font-size: 80px; }
-  .stepTitle { font-size: 44px; }
+/* leaf-shaped cards alternate sides of the stem */
+.leaf {
+  grid-column: 1; margin-right: 60px; padding: 28px 30px;
+  background: var(--lettuce); color: var(--olive);
+  border-radius: 0 90px 0 90px;
+}
+.step:nth-child(even) .leaf { grid-column: 2; margin: 0 0 0 60px; border-radius: 90px 0 90px 0; background: var(--sage); }
+.num { font-size: 12px; font-weight: 600; letter-spacing: .3em; }
+.leaf h3 { font-size: clamp(38px, 4vw, 58px); margin: 4px 0 8px; }
+.leaf p { margin: 0; font-size: 16px; }
+
+@media (max-width: 900px) {
+  .head { margin-bottom: 50px; }
+  .stem { left: 12px; }
+  .step { grid-template-columns: 1fr; }
+  .node { left: 12px; top: 28px; }
+  .leaf, .step:nth-child(even) .leaf { grid-column: 1; margin: 0 0 0 46px; padding: 22px 22px; border-radius: 0 60px 0 60px; }
 }

@@ -55,7 +55,7 @@
   background: var(--cream);
   border: 1px solid var(--rule-soft);
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(1,57,0,0.12);
+  box-shadow: 0 8px 32px rgba(60,65,24,0.12);
   z-index: 200;
   overflow: hidden;
 }
@@ -74,7 +74,7 @@
 .dropCount {
   font-size: 11px; font-weight: 700;
   color: var(--leaf);
-  background: rgba(1,57,0,0.12);
+  background: rgba(60,65,24,0.12);
   padding: 2px 8px; border-radius: 999px;
 }
 
@@ -118,6 +118,6 @@
 .bell:hover { color: var(--lime); transform: rotate(-10deg) scale(1.08); }
 .ringing { background: var(--red) !important; color: #fff !important; }
 .badge { background: var(--yellow); color: var(--forest); font-weight: 900; border-color: var(--lime); }
-.dropdown { border: 0; border-radius: 10px; background: #fffdf6; box-shadow: 0 2px 0 #0000000d, 0 24px 44px -16px #01390088; }
-.item:hover, .item:focus-visible { background: #efffc4; }
+.dropdown { border: 0; border-radius: 10px; background: #fffef7; box-shadow: 0 2px 0 #0000000d, 0 24px 44px -16px #3c411888; }
+.item:hover, .item:focus-visible { background: #eef1d2; }
 .itemName { font-weight: 700; color: var(--forest); }

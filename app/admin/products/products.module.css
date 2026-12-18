@@ -2,7 +2,7 @@
 .card { background:var(--cream); border:1px solid var(--rule-soft); border-radius:12px; padding:28px; }
 .unavailable { opacity:0.6; }
 .header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:12px; }
-.name { font-family: var(--f-display), sans-serif; font-weight:800; font-size:22px; text-transform:uppercase; color:var(--olive); margin:0 0 4px; }
+.name { font-family: var(--f-display), sans-serif; font-weight:800; font-size:22px; color:var(--olive); margin:0 0 4px; }
 .variety { font-family: var(--f-body), sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-soft); }
 .badges { display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
 .badgeOn { background:#D1FAE5; color:#065F46; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:600; }
@@ -20,6 +20,6 @@
 
 
 /* ── Jada's Bites skin: shared look for admin tables, cards, buttons and pop-ups ── */
-.card { border:0; border-radius:14px; box-shadow:0 2px 0 #0000000d, 0 18px 34px -18px #01390066; }
+.card { border:0; border-radius:14px; box-shadow:0 2px 0 #0000000d, 0 18px 34px -18px #3c411866; }
 .name { font-weight:900; font-size:34px; line-height:.9; }
-.priceInput { border:2px solid #01390033; border-radius:10px; font-weight:900; font-size:18px; background:#fff; }
+.priceInput { border:2px solid #3c411833; border-radius:10px; font-weight:900; font-size:18px; background:#fff; }

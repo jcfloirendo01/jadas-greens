@@ -10,22 +10,29 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="how" className={`band band-forest ${styles.section}`}>
+    <section id="how" className={styles.section}>
       <div className="wrap">
         <div className={styles.head} data-process-head>
-          <span className="kicker">04 — How we grow</span>
-          <h2 className="section-title">Soil-free,<br />fuss-free.</h2>
+          <p className="eyebrow">How we grow</p>
+          <h2 className="section-title">Soil-free, fuss-free.</h2>
           <p className={`hand ${styles.note}`}>five steps, zero dirt</p>
         </div>
-        <div className={styles.steps}>
-          {steps.map((s, i) => (
-            <div key={s.n} className={styles.step} data-step style={{ ["--r" as string]: ["-3deg", "2deg", "-1.5deg", "2.5deg", "-2deg"][i] }}>
-              <i className="tape" style={{ top: -15, left: 30, transform: "rotate(-5deg)" }} />
-              <div className={styles.num}>{s.n}</div>
-              <h3 className={styles.stepTitle}>{s.title}</h3>
-              <p>{s.body}</p>
-            </div>
-          ))}
+
+        {/* a stem grows down the page as you scroll; each step sprouts off it like a leaf */}
+        <div className={styles.timeline} data-stem-wrap>
+          <div className={styles.stem} aria-hidden="true"><i data-stem /></div>
+          <ol className={styles.steps}>
+            {steps.map((s) => (
+              <li key={s.n} className={styles.step} data-step>
+                <span className={styles.node} aria-hidden="true" />
+                <div className={styles.leaf}>
+                  <span className={styles.num}>{s.n}</span>
+                  <h3 className="display">{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

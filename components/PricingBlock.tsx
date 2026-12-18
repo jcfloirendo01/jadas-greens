@@ -3,28 +3,39 @@ import styles from "./PricingBlock.module.css";
 
 export default function PricingBlock() {
   return (
-    <div className="wrap" style={{ paddingBottom: "22vh" }}>
-      <div className={`tex ${styles.block}`}>
-        <div className={styles.copy}>
-          <span className="kicker">03 — Pricing</span>
-          <h3 className={`display ${styles.h3}`}>Simple,<br />honest pricing.</h3>
+    <section className={styles.section}>
+      <div className={`wrap ${styles.grid}`}>
+        <div className={styles.copy} data-price-copy>
+          <p className="eyebrow">Pricing</p>
+          <h2 className={`display ${styles.h2}`}>Simple, honest pricing.</h2>
           <p>One variety, two ways to buy. Order via Facebook or call us — we&apos;ll harvest the same day and deliver free within Gran Seville Subdivision.</p>
-          <Link className="pill lime" href="#order" style={{ marginTop: 22 }}><span className="dot" />Order Now</Link>
+          <Link className="pill dark" href="#order" style={{ marginTop: 22 }}><span className="dot" />Order now</Link>
         </div>
-        <div className={`${styles.tile} ${styles.t1}`}>
-          <i className="tape" style={{ top: -15, left: 26, transform: "rotate(-5deg)" }} />
-          <div className={styles.big}><span className={styles.peso}>₱</span>40</div>
-          <div className={styles.lbl}>Per piece</div>
-          <small className="hand">single head, root on</small>
-        </div>
-        <div className={`${styles.tile} ${styles.t2}`}>
-          <i className="tape" style={{ top: -15, right: 26, transform: "rotate(5deg)" }} />
-          <span className={`sticker spin ${styles.best}`}>Best value</span>
-          <div className={styles.big}><span className={styles.peso}>₱</span>100</div>
-          <div className={styles.lbl}>3 pieces</div>
-          <small className="hand">save ₱20 vs. buying singly</small>
+
+        {/* two seed-packet cards with crimped tops */}
+        <div className={styles.packets}>
+          <article className={styles.packet} data-packet>
+            <header className={styles.flap}><span>Jada&apos;s Greens</span><span>No. 01</span></header>
+            <div className={styles.body}>
+              <span className="eyebrow">Per piece</span>
+              <div className={`display ${styles.big}`}><small>₱</small>40</div>
+              <p className="hand">single head, root on</p>
+              <div className={styles.foot}><span>Olmetie</span><span>1 head</span></div>
+            </div>
+          </article>
+
+          <article className={`${styles.packet} ${styles.best}`} data-packet>
+            <span className={styles.flag}>Best<br />value</span>
+            <header className={styles.flap}><span>Jada&apos;s Greens</span><span>No. 02</span></header>
+            <div className={styles.body}>
+              <span className="eyebrow">3 pieces</span>
+              <div className={`display ${styles.big}`}><small>₱</small>100</div>
+              <p className="hand">save ₱20 vs. buying singly</p>
+              <div className={styles.foot}><span>Olmetie</span><span>3 heads</span></div>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

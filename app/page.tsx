@@ -2,7 +2,6 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import About from "@/components/About";
-import StatsStrip from "@/components/StatsStrip";
 import Varieties from "@/components/Varieties";
 import PricingBlock from "@/components/PricingBlock";
 import Process from "@/components/Process";
@@ -16,7 +15,6 @@ export default function Home() {
       <Nav />
       <Hero />
       <About />
-      <StatsStrip />
       <Marquee />
       <Varieties />
       <PricingBlock />

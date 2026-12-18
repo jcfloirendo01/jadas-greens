@@ -1,73 +1,69 @@
-.section { padding: 22vh 0 26vh; z-index: 5; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
-.h2 { font-size: clamp(56px, 7vw, 120px); margin: 0 0 22px; }
-.section > :global(.wrap) > div > div > p { font-size: 18px; font-weight: 500; max-width: 48ch; margin: 0 0 24px; }
-.list { list-style:none; padding:0; margin:24px 0 0; display:grid; gap:14px; }
-.list li {
-  display:grid; grid-template-columns:36px 1fr; gap:16px; padding:16px 18px; align-items:start;
-  background: #fffdf6; border-radius: 14px; box-shadow: 0 2px 0 #0000000d, 0 12px 24px -14px #01390055;
-  transition: transform .4s var(--wave);
-}
-.list li:nth-child(1) { transform: rotate(-1deg); }
-.list li:nth-child(2) { transform: rotate(.8deg); }
-.list li:nth-child(3) { transform: rotate(-.6deg); }
-.list li:hover { transform: rotate(0) scale(1.02); }
-.check { width:34px; height:34px; border-radius:50%; background:var(--forest); color:var(--lime); display:grid; place-items:center; font-size:18px; font-weight: 900; transform: rotate(-8deg); }
-.list h4 { font-family: var(--f-display), sans-serif; font-weight: 900; font-size: 26px; line-height: 1; margin:2px 0 4px; text-transform:uppercase; }
-.list p { font-size:14.5px; margin:0; opacity: .8; }
+.section { background: var(--white); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: center; }
+.h2 { font-size: clamp(46px, 5.6vw, 88px); margin: 10px 0 22px; }
+.section > :global(.wrap) > div > div > p:not(:global(.eyebrow)) { font-size: 18px; max-width: 48ch; margin: 0 0 24px; color: var(--ink-soft); }
 
-/* Map card: dark taped photo */
+/* numbered rows with rules, no cards */
+.list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; }
+.list li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 18px 0; border-top: 2px solid var(--olive); align-items: start; }
+.list li:last-child { border-bottom: 2px solid var(--olive); }
+.check {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lettuce); color: var(--olive);
+  font-family: var(--f-display), serif; font-weight: 900; font-size: 22px;
+  box-shadow: inset 0 0 0 3px var(--lettuce), inset 0 0 0 4.5px var(--olive);
+}
+.list h4 { font-family: var(--f-display), serif; font-weight: 900; font-variation-settings: "SOFT" 100; font-size: 26px; line-height: 1; margin: 4px 0 6px; letter-spacing: -.02em; }
+.list p { font-size: 15px; margin: 0; color: var(--ink-soft); }
+
+/* map in a round-cornered window with the badge's double border */
 .map {
-  position: relative;
-  border-radius: 18px;
-  background: var(--forest);
-  padding: 64px 28px 56px;
-  transform: rotate(2deg);
-  box-shadow: 0 0 0 10px #fffdf6, 0 30px 50px -10px #0139007a;
+  position: relative; border-radius: 40px; background: var(--mist);
+  padding: 70px 28px 60px;
+  box-shadow: inset 0 0 0 8px var(--mist), inset 0 0 0 11px var(--olive);
 }
 .mapInner { position: relative; aspect-ratio: 1540 / 1137; }
-.mapNote { position: absolute; z-index: 11; right: 4%; bottom: 6%; margin: 0; font-size: 24px; color: var(--lime); transform: rotate(-6deg); }
+.mapNote { position: absolute; z-index: 11; right: 7%; bottom: 7%; margin: 0; rotate: -6deg; }
 
 .mapTitle {
-  position: absolute; top: 6%; left: 5%; z-index: 10;
-  background: var(--lime); color: var(--forest);
-  padding: 7px 14px; border-radius: 999px;
-  transform: rotate(-3deg);
+  position: absolute; top: 26px; left: 28px; z-index: 10;
+  background: var(--olive); color: var(--white);
+  padding: 8px 16px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase;
 }
-.mapTitle span { font-weight: 800; }
 
 .pin { position: absolute; left: 80.5%; top: 10.3%; z-index: 10; transform: translate(-50%, -50%); }
 .pinRing, .pinRingDelay {
   position: absolute; width: 48px; height: 48px; border-radius: 50%;
-  border: 2px solid var(--lime);
+  border: 2px solid var(--olive);
   top: 50%; left: 50%;
   transform: translate(-50%, -50%) scale(0.4);
   animation: pinPulse 2.4s ease-out infinite;
 }
 .pinRingDelay { animation-delay: -1.2s; }
 .pinCore {
-  position: absolute; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--yellow); border: 3px solid var(--forest);
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--olive); border: 3px solid var(--white);
   top: 50%; left: 50%; transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 3px var(--yellow), 0 0 18px #ffdc13aa;
+  box-shadow: 0 0 0 2px var(--olive);
   z-index: 2;
 }
 .pinLabel {
-  position: absolute; top: calc(50% + 16px); left: 50%; transform: translateX(-50%) rotate(-2deg);
-  background: #fffdf6; color: var(--forest);
-  border-radius: 8px; padding: 6px 10px; white-space: nowrap;
-  display: flex; flex-direction: column; gap: 1px; z-index: 2;
-  box-shadow: 0 6px 12px #0004;
+  position: absolute; top: calc(50% + 18px); left: 50%; transform: translateX(-60%);
+  background: var(--white); color: var(--olive);
+  border-radius: 14px; padding: 7px 12px; white-space: nowrap;
+  display: flex; flex-direction: column; gap: 2px; z-index: 2;
+  box-shadow: inset 0 0 0 2px var(--olive);
 }
-.pinName { font-family: var(--f-display), sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; line-height: 1; }
-.pinAddr { font-size: 10px; font-weight: 600; opacity: .75; }
+.pinName { font-family: var(--f-display), serif; font-size: 16px; font-weight: 900; line-height: 1; }
+.pinAddr { font-size: 11px; color: var(--ink-soft); }
 
 @keyframes pinPulse {
   0%   { transform: translate(-50%,-50%) scale(0.4); opacity: 1; }
   100% { transform: translate(-50%,-50%) scale(2.2); opacity: 0; }
 }
 
-@media (max-width:1000px) {
-  .grid { grid-template-columns:1fr; gap:56px; }
-  .map { padding: 56px 18px 48px; }
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr; gap: 56px; }
+  .map { padding: 64px 16px 52px; border-radius: 28px; }
 }
