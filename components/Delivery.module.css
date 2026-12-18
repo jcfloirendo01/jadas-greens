@@ -1,118 +1,69 @@
-.section { background:var(--paper-2); padding:120px 0; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
-.h2 { font-family:'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(40px,5vw,64px); line-height:1; letter-spacing:-0.02em; margin:0 0 20px; text-transform:uppercase; color:var(--olive); }
-.green { color:var(--leaf); }
-.section > .wrap > div > p { color:var(--ink-soft); font-size:17px; max-width:48ch; margin:0 0 24px; }
-.list { list-style:none; padding:0; margin:24px 0 0; display:grid; gap:0; }
-.list li { display:grid; grid-template-columns:28px 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--rule); align-items:start; }
-.list li:last-child { border-bottom:1px solid var(--rule); }
-.check { width:22px; height:22px; border-radius:50%; background:var(--leaf); color:var(--cream); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; margin-top:2px; }
-.list h4 { font-family:'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; margin:0 0 4px; text-transform:uppercase; color:var(--olive); }
-.list p { font-size:14px; margin:0; color:var(--ink-soft); }
+.section { background: var(--white); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: center; }
+.h2 { font-size: clamp(46px, 5.6vw, 88px); margin: 10px 0 22px; }
+.section > :global(.wrap) > div > div > p:not(:global(.eyebrow)) { font-size: 18px; max-width: 48ch; margin: 0 0 24px; color: var(--ink-soft); }
 
-/* Map card — uses the PNG as background */
+/* numbered rows with rules, no cards */
+.list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; }
+.list li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 18px 0; border-top: 2px solid var(--olive); align-items: start; }
+.list li:last-child { border-bottom: 2px solid var(--olive); }
+.check {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lettuce); color: var(--olive);
+  font-family: var(--f-display), serif; font-weight: 900; font-size: 22px;
+  box-shadow: inset 0 0 0 3px var(--lettuce), inset 0 0 0 4.5px var(--olive);
+}
+.list h4 { font-family: var(--f-display), serif; font-weight: 900; font-variation-settings: "SOFT" 100; font-size: 26px; line-height: 1; margin: 4px 0 6px; letter-spacing: -.02em; }
+.list p { font-size: 15px; margin: 0; color: var(--ink-soft); }
+
+/* map in a round-cornered window with the badge's double border */
 .map {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  /* match image aspect ratio 1540 × 1137 */
-  /* aspect-ratio: 1540 / 1137; */
-  background: var(--olive-deep);
-  height: 100%;
+  position: relative; border-radius: 40px; background: var(--mist);
+  padding: 70px 28px 60px;
+  box-shadow: inset 0 0 0 8px var(--mist), inset 0 0 0 11px var(--olive);
 }
+.mapInner { position: relative; aspect-ratio: 1540 / 1137; }
+.mapNote { position: absolute; z-index: 11; right: 7%; bottom: 7%; margin: 0; rotate: -6deg; }
 
-/* "Gran Seville Subdivision" label — upper right */
 .mapTitle {
-  position: absolute;
-  top: 5%;
-  left: 5%;
-  z-index: 10;
-  background: rgba(42,47,26,0.75);
-  backdrop-filter: blur(4px);
-  color: var(--cream);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  position: absolute; top: 26px; left: 28px; z-index: 10;
+  background: var(--olive); color: var(--white);
+  padding: 8px 16px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase;
 }
 
-/* Pin wrapper — positioned at Block 10B (67.5% left, 8.4% top of the image) */
-.pin {
-  position: absolute;
-  left: 78.2%;
-  top: 25.2%;
-  z-index: 10;
-  /* centre the rings on the exact point */
-  transform: translate(-50%, -50%);
-}
-
-/* Pulsing rings */
-.pinRing,
-.pinRingDelay {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(183,211,145,0.7);
-  top: 50%;
-  left: 50%;
+.pin { position: absolute; left: 80.5%; top: 10.3%; z-index: 10; transform: translate(-50%, -50%); }
+.pinRing, .pinRingDelay {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid var(--olive);
+  top: 50%; left: 50%;
   transform: translate(-50%, -50%) scale(0.4);
   animation: pinPulse 2.4s ease-out infinite;
 }
-.pinRingDelay {
-  animation-delay: -1.2s;
-}
-
-/* Core dot */
+.pinRingDelay { animation-delay: -1.2s; }
 .pinCore {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--leaf-soft);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 3px rgba(183,211,145,0.3), 0 0 16px rgba(183,211,145,0.7);
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--olive); border: 3px solid var(--white);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--olive);
   z-index: 2;
 }
-
-/* Address label — appears below the pin */
 .pinLabel {
-  position: absolute;
-  top: calc(50% + 14px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(42,47,26,0.88);
-  backdrop-filter: blur(4px);
-  border-radius: 6px;
-  padding: 6px 10px;
-  white-space: nowrap;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 2;
+  position: absolute; top: calc(50% + 18px); left: 50%; transform: translateX(-60%);
+  background: var(--white); color: var(--olive);
+  border-radius: 14px; padding: 7px 12px; white-space: nowrap;
+  display: flex; flex-direction: column; gap: 2px; z-index: 2;
+  box-shadow: inset 0 0 0 2px var(--olive);
 }
-.pinName {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cream);
-}
-.pinAddr {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255,253,246,0.6);
-}
+.pinName { font-family: var(--f-display), serif; font-size: 16px; font-weight: 900; line-height: 1; }
+.pinAddr { font-size: 11px; color: var(--ink-soft); }
 
 @keyframes pinPulse {
   0%   { transform: translate(-50%,-50%) scale(0.4); opacity: 1; }
   100% { transform: translate(-50%,-50%) scale(2.2); opacity: 0; }
 }
 
-@media (max-width:1000px) { .grid { grid-template-columns:1fr; gap:36px; } }
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr; gap: 56px; }
+  .map { padding: 64px 16px 52px; border-radius: 28px; }
+}

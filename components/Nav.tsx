@@ -2,37 +2,45 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import styles from "./Nav.module.css";
 
+const links = [
+  { href: "#about", label: "Our farm" },
+  { href: "#varieties", label: "Lettuce" },
+  { href: "#how", label: "How we grow" },
+  { href: "#delivery", label: "Delivery" },
+];
+
 export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <nav className={styles.nav}>
-      <div className={`wrap ${styles.row}`}>
-        <Link href="#" className={styles.brand}>
-          <Image src="/assets/logo-circle.png" alt="Jada's Greens" width={44} height={44} />
-          <span className={styles.brandText}>Jada&apos;s Greens</span>
-        </Link>
-        <div className={styles.links}>
-          <Link href="#about">Our Farm</Link>
-          <Link href="#varieties">Lettuce</Link>
-          <Link href="#how">How We Grow</Link>
-          <Link href="#delivery">Delivery</Link>
-          <Link href="#order">Order</Link>
-        </div>
-        <div className={styles.cta}>
-          <a href="tel:09760920033" className={`mono ${styles.phone}`}>
-            <span className={styles.phoneIcon} aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z" />
-              </svg>
-            </span>
-            <span className={styles.phoneNum}>0976 092 0033</span>
-          </a>
-          <Link className="pill leaf" href="#order">
-            <span className="dot" style={{ background: "var(--cream)", width: 7, height: 7, borderRadius: "50%", display: "inline-block" }} />
-            Order Now
-          </Link>
-        </div>
+    <nav className={`${styles.bar} ${scrolled ? styles.scrolled : ""} ${open ? styles.open : ""}`} aria-label="Main">
+      <Link href="#" className={styles.brand} aria-label="Jada's Greens, back to top" onClick={() => setOpen(false)}>
+        <Image src="/assets/logo-circle.png" alt="" width={44} height={44} priority />
+        <span className={styles.name}>Jada&apos;s Greens</span>
+      </Link>
+
+      <div className={styles.links}>
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
+        ))}
+      </div>
+
+      <div className={styles.right}>
+        <Link href="#order" className={styles.order} onClick={() => setOpen(false)}>Order · ₱40</Link>
+        <button className={styles.menu} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <span /><span />
+        </button>
       </div>
     </nav>
   );

@@ -1,79 +1,56 @@
-.nav {
-  position: sticky; top: 0; z-index: 50;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule-soft);
+.bar {
+  position: fixed; z-index: 60; top: 18px; left: 50%; transform: translateX(-50%);
+  width: min(1100px, calc(100% - 32px));
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+  padding: 7px 7px 7px 8px;
+  background: var(--white); color: var(--olive);
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 2px var(--olive);
+  transition: top .4s var(--spring), box-shadow .3s;
 }
-.row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: 14px 40px;
-  gap: 24px;
-  max-width: 1340px;
-  margin: 0 auto;
-}
-.brand {
-  display: flex; align-items: center; gap: 12px;
-  font-family: 'Sergio Trendy', 'Bricolage Grotesque', sans-serif;
-  font-weight: 800; font-size: 20px;
-  color: var(--olive);
-  text-transform: uppercase; letter-spacing: 0.01em;
-  text-decoration: none;
-}
-.links {
-  display: flex; gap: 30px; justify-content: center;
-}
+.scrolled { top: 10px; box-shadow: inset 0 0 0 2px var(--olive), 0 10px 0 -4px rgba(60,65,24,.25); }
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 44px; height: 44px; border-radius: 50%; }
+.name { font-family: var(--f-display), serif; font-weight: 900; font-variation-settings: "SOFT" 100; font-size: 20px; letter-spacing: -.02em; }
+
+.links { display: flex; justify-content: center; gap: 4px; }
 .links a {
-  font-size: 14px; color: var(--olive); font-weight: 500;
+  padding: 10px 16px; border-radius: 99px; font-weight: 500; font-size: 15px;
+  transition: background .25s;
 }
-.links a:hover { color: var(--leaf); }
-.cta {
-  justify-self: end;
-  display: flex; align-items: center; gap: 16px;
+.links a:hover { background: var(--mist); }
+
+.right { display: flex; align-items: center; gap: 6px; }
+.order {
+  padding: 13px 22px; border-radius: 99px;
+  background: var(--lettuce); color: var(--olive); font-weight: 700; font-size: 15px;
+  box-shadow: inset 0 0 0 3px var(--lettuce), inset 0 0 0 4.5px var(--olive);
+  transition: transform .4s var(--spring);
 }
-@media (max-width: 1000px) {
-  .links { display: none; }
-  .row { grid-template-columns: 1fr auto; padding: 12px 20px; }
+.order:hover { transform: rotate(-3deg) scale(1.05); }
+
+.menu {
+  display: none; width: 46px; height: 46px; border-radius: 50%; border: 0;
+  background: var(--olive); padding: 0; place-items: center; align-content: center; gap: 5px;
+  cursor: pointer;
 }
-.phone {
-  display: flex; align-items: center; gap: 8px;
-  min-height: 38px;
-  padding: 8px 12px 8px 10px;
-  border: 1px solid var(--rule-soft);
-  border-radius: 999px;
-  color: var(--olive); text-decoration: none;
-  background: rgba(255,253,246,0.72);
-  transition: background .2s, border-color .2s, color .2s, transform .2s;
-}
-.phone:hover { color: var(--leaf); border-color: rgba(95,164,50,0.28); background: var(--cream); transform: translateY(-1px); }
-.phoneIcon {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: rgba(95,164,50,0.12);
-  color: var(--leaf);
-}
-.phoneIcon svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-  fill: currentColor;
-}
-@media (max-width: 640px) {
-  .row { padding: 10px 16px; }
-  .brandText { display: none; }
-  .phoneNum { display: none; }
-  .phone {
-    width: 36px; height: 36px;
-    min-height: 36px;
-    padding: 0;
-    justify-content: center;
-    background: rgba(95,164,50,0.12);
-    border-color: rgba(95,164,50,0.22);
-    border-radius: 50%;
+.menu span { display: block; width: 18px; height: 2px; background: var(--white); border-radius: 2px; transition: transform .3s; }
+.open .menu span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.open .menu span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .bar { grid-template-columns: 1fr auto; border-radius: 30px; }
+  .name { font-size: 18px; }
+  .menu { display: grid; }
+  .right { grid-row: 1; grid-column: 2; }
+  .links {
+    grid-row: 2; grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 2px;
+    max-height: 0; overflow: hidden; transition: max-height .45s var(--spring), padding .3s;
   }
-  .phoneIcon { background: transparent; }
+  .open .links { max-height: 300px; padding: 6px 0 8px; }
+  .links a { font-size: 18px; padding: 12px 14px; }
+}
+@media (max-width: 420px) {
+  .name { display: none; }
 }

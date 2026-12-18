@@ -100,20 +100,20 @@ export default function RevenueChart({ orders }: { orders: Order[] }) {
         <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5FA432" stopOpacity={0.25} />
-              <stop offset="100%" stopColor="#5FA432" stopOpacity={0} />
+              <stop offset="0%" stopColor="#3c4118" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="#89c53f" stopOpacity={0.15} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(42,47,26,0.07)" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 10, fill: "#5A5E48", fontFamily: "JetBrains Mono, monospace" }}
+            tick={{ fontSize: 10, fill: "#5d6236", fontFamily: "var(--f-body), sans-serif", fontWeight: 700 }}
             tickLine={false}
             axisLine={false}
             interval={interval}
           />
           <YAxis
-            tick={{ fontSize: 10, fill: "#5A5E48" }}
+            tick={{ fontSize: 10, fill: "#5d6236", fontWeight: 700 }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(v) => `₱${v}`}
@@ -123,11 +123,11 @@ export default function RevenueChart({ orders }: { orders: Order[] }) {
           <Area
             type="monotone"
             dataKey="revenue"
-            stroke="#5FA432"
+            stroke="#3c4118"
             strokeWidth={2.5}
             fill="url(#revGrad)"
             dot={false}
-            activeDot={{ r: 5, fill: "#5FA432", strokeWidth: 0 }}
+            activeDot={{ r: 5, fill: "#cacd83", stroke: "#3c4118", strokeWidth: 2 }}
           />
           <Area
             type="monotone"

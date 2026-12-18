@@ -1,13 +1,33 @@
-.process { display:grid; grid-template-columns:220px 1fr; gap:40px; }
-.title { margin-top:16px; }
-.steps { display:grid; gap:0; }
-.step { display:grid; grid-template-columns:80px 1fr 1.2fr; gap:32px; padding:36px 0; border-top:1px solid var(--rule); align-items:start; }
-.step:last-child { border-bottom:1px solid var(--rule); }
-.num { font-family:'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; line-height:1; color:var(--leaf); }
-.stepTitle { font-family:'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:800; font-size:28px; margin:0; text-transform:uppercase; letter-spacing:-0.01em; color:var(--olive); line-height:1.05; }
-.step p { margin:0; color:var(--ink-soft); font-size:15px; }
-@media (max-width:1000px) {
-  .process { grid-template-columns:1fr; gap:16px; }
-  .step { grid-template-columns:56px 1fr; }
-  .step p { grid-column:1/-1; }
+.section { background: var(--olive); color: var(--white); overflow: hidden; }
+.head { text-align: center; margin-bottom: 80px; }
+.head :global(.eyebrow) { color: var(--sage); }
+.note { color: var(--lettuce); margin: 14px 0 0; rotate: -3deg; }
+
+.timeline { position: relative; max-width: 1040px; margin: 0 auto; }
+.stem { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; border-radius: 6px; background: var(--olive-2); }
+.stem i { position: absolute; inset: 0; border-radius: 6px; background: var(--lettuce); transform-origin: top; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; }
+.step { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.node {
+  position: absolute; left: 50%; top: 34px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+  background: var(--lettuce); box-shadow: 0 0 0 6px var(--olive), 0 0 0 8px var(--lettuce);
+}
+/* leaf-shaped cards alternate sides of the stem */
+.leaf {
+  grid-column: 1; margin-right: 60px; padding: 28px 30px;
+  background: var(--lettuce); color: var(--olive);
+  border-radius: 0 90px 0 90px;
+}
+.step:nth-child(even) .leaf { grid-column: 2; margin: 0 0 0 60px; border-radius: 90px 0 90px 0; background: var(--sage); }
+.num { font-size: 12px; font-weight: 600; letter-spacing: .3em; }
+.leaf h3 { font-size: clamp(38px, 4vw, 58px); margin: 4px 0 8px; }
+.leaf p { margin: 0; font-size: 16px; }
+
+@media (max-width: 900px) {
+  .head { margin-bottom: 50px; }
+  .stem { left: 12px; }
+  .step { grid-template-columns: 1fr; }
+  .node { left: 12px; top: 28px; }
+  .leaf, .step:nth-child(even) .leaf { grid-column: 1; margin: 0 0 0 46px; padding: 22px 22px; border-radius: 0 60px 0 60px; }
 }

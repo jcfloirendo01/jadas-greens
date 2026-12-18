@@ -17,6 +17,14 @@ export default function ExportButton({ data, filename, fields }: Props) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState(today);
   const ref = useRef<HTMLDivElement>(null);
+  // open the panel toward whichever side has room, so it never hides behind the sidebar
+  const [alignLeft, setAlignLeft] = useState(false);
+
+  function toggle() {
+    const r = ref.current?.getBoundingClientRect();
+    if (r) setAlignLeft(r.right - 300 < 260); // 300px panel, ~236px sidebar
+    setOpen(v => !v);
+  }
 
   function exportCSV() {
     const filtered = data.filter((row) => {
@@ -48,7 +56,7 @@ export default function ExportButton({ data, filename, fields }: Props) {
 
   return (
     <div className={styles.wrap} ref={ref}>
-      <button className={styles.trigger} onClick={() => setOpen(v => !v)}>
+      <button className={styles.trigger} onClick={toggle}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
@@ -58,7 +66,7 @@ export default function ExportButton({ data, filename, fields }: Props) {
       </button>
 
       {open && (
-        <div className={styles.panel}>
+        <div className={`${styles.panel} ${alignLeft ? styles.left : ""}`}>
           <div className={styles.panelTitle}>Select Date Range</div>
           <div className={styles.row}>
             <div className={styles.field}>

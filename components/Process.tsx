@@ -10,24 +10,29 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="how" style={{ paddingTop: 0 }}>
+    <section id="how" className={styles.section}>
       <div className="wrap">
-        <div className={styles.process}>
-          <div data-process-head>
-            <span className="mono" style={{ color: "var(--ink-soft)" }}>004 — How we grow</span>
-            <h2 className={`section-title ${styles.title}`}>
-              Soil-free,<br /><span className="green">fuss-free.</span>
-            </h2>
-          </div>
-          <div className={styles.steps}>
+        <div className={styles.head} data-process-head>
+          <p className="eyebrow">How we grow</p>
+          <h2 className="section-title">Soil-free, fuss-free.</h2>
+          <p className={`hand ${styles.note}`}>five steps, zero dirt</p>
+        </div>
+
+        {/* a stem grows down the page as you scroll; each step sprouts off it like a leaf */}
+        <div className={styles.timeline} data-stem-wrap>
+          <div className={styles.stem} aria-hidden="true"><i data-stem /></div>
+          <ol className={styles.steps}>
             {steps.map((s) => (
-              <div key={s.n} className={styles.step} data-step>
-                <div className={styles.num}>{s.n}</div>
-                <h3 className={styles.stepTitle}>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
+              <li key={s.n} className={styles.step} data-step>
+                <span className={styles.node} aria-hidden="true" />
+                <div className={styles.leaf}>
+                  <span className={styles.num}>{s.n}</span>
+                  <h3 className="display">{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

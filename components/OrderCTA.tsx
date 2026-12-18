@@ -9,30 +9,33 @@ export default function OrderCTA() {
   const [open, setOpen] = useState(false);
   return (
     <section id="order" className={styles.section}>
-      <div className="wrap">
+      {/* the hero's growth rings, upside down, closing the page */}
+      <div className={styles.rings} aria-hidden="true">
+        <i className={styles.r1} /><i className={styles.r2} /><i className={styles.r3} />
+      </div>
+
+      <div className={`wrap ${styles.inner}`}>
+        <p className="eyebrow" data-order-in>Order today</p>
+        <h2 className={`display ${styles.huge}`} data-order-in>Crisp lettuce, <em>a&nbsp;tap away.</em></h2>
+        <p className={`hand ${styles.scrawl}`} data-order-in>harvested in the morning, at your gate by lunch</p>
+
         <div className={styles.grid}>
+          <div className={styles.qr} data-order-in>
+            <Image src="/assets/sticker-qr.png" alt="Scan to visit Jada's Greens on Facebook" width={280} height={280} />
+            <span className={styles.qrLabel}>Scan to order</span>
+          </div>
           <div>
-            <span className="mono" style={{ color: "var(--ink-soft)" }}>006 — Order today</span>
-            <h2 className={styles.h2} style={{ marginTop: 16 }}>
-              Crisp Lettuce,<br /><span className={styles.green}>A Tap Away.</span>
-            </h2>
-            <p>Scan the code, message us on Facebook, or fill out the order form below. We&apos;ll harvest in the morning and deliver free within Gran Seville.</p>
+            <p className={styles.copy}>Scan the code, message us on Facebook, or fill out the order form. We&apos;ll harvest in the morning and deliver free within Gran Seville.</p>
             <div className={styles.actions}>
-              <button className="pill leaf" onClick={() => setOpen(true)}>
-                <span style={{ width:7,height:7,borderRadius:"50%",background:"var(--cream)",display:"inline-block" }} />
-                Place an Order
+              <button className="pill dark" onClick={() => setOpen(true)}>
+                <span className="dot" />
+                Place an order
               </button>
               <Link className="pill" href="tel:09760920033">Call 0976 092 0033</Link>
-              <Link className="pill dark" href="https://www.facebook.com/people/Jadas-Greens/61568664689559/" target="_blank" rel="noopener">
-                <span style={{ width:7,height:7,borderRadius:"50%",background:"var(--leaf)",display:"inline-block" }} />
-                Facebook Page
+              <Link className="pill ghost" href="https://www.facebook.com/people/Jadas-Greens/61568664689559/" target="_blank" rel="noopener">
+                Facebook page
               </Link>
             </div>
-          </div>
-          <div className={styles.qr}>
-            <Image src="/assets/sticker-qr.png" alt="Scan to visit Jada's Greens on Facebook" width={280} height={280} style={{ maxWidth:"100%", height:"auto", display:"block", margin:"0 auto" }} />
-            <div className={styles.qrLabel}>Scan to Order</div>
-            <small>Opens our Facebook page</small>
           </div>
         </div>
       </div>

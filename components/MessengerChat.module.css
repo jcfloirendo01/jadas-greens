@@ -14,7 +14,7 @@
   overflow: hidden;
   border: 1px solid rgba(42, 47, 26, 0.12);
   border-radius: 18px;
-  background: #fffdf6;
+  background: #fffef7;
   box-shadow: 0 24px 60px rgba(42, 47, 26, 0.22);
 }
 
@@ -23,8 +23,8 @@
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: #0866ff;
-  color: #fff;
+  background: var(--forest);
+  color: var(--lime);
 }
 
 .avatar {
@@ -33,7 +33,7 @@
   flex: 0 0 auto;
   overflow: hidden;
   border-radius: 50%;
-  background: #fffdf6;
+  background: #fffef7;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.32);
 }
 
@@ -52,7 +52,8 @@
 
 .status {
   margin-top: 2px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--lime);
+  opacity: .8;
   font-size: 12px;
   font-weight: 600;
 }
@@ -63,8 +64,8 @@
   margin-left: auto;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: var(--lime);
+  color: var(--forest);
   font: inherit;
   font-size: 16px;
   line-height: 1;
@@ -72,12 +73,12 @@
 }
 
 .close:hover {
-  background: rgba(255, 255, 255, 0.24);
+  transform: rotate(90deg);
 }
 
 .body {
   padding: 18px 16px 8px;
-  background: #f4f7ef;
+  background: var(--paper);
 }
 
 .bubble {
@@ -85,7 +86,7 @@
   padding: 12px 14px;
   border-radius: 16px 16px 16px 5px;
   background: #fff;
-  color: #2a2f1a;
+  color: var(--forest);
   font-size: 14px;
   line-height: 1.45;
   box-shadow: 0 6px 18px rgba(42, 47, 26, 0.08);
@@ -98,17 +99,16 @@
   min-height: 50px;
   margin: 14px 16px 16px;
   border-radius: 999px;
-  background: #0866ff;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 700;
   text-align: center;
-  transition: background .18s ease, transform .18s ease;
+  transition: transform .35s var(--wave);
 }
 
 .cta:hover {
-  background: #0757d9;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .chat {
@@ -118,20 +118,18 @@
   gap: 10px;
   min-height: 58px;
   padding: 10px 16px 10px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 0;
   border-radius: 999px;
-  background: #0866ff;
-  color: #fff;
+  background: var(--forest);
+  color: #fffef7;
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 18px 42px rgba(8, 102, 255, 0.28), 0 8px 20px rgba(42, 47, 26, 0.16);
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  box-shadow: inset 0 0 0 4px var(--forest), inset 0 0 0 5.5px var(--lime), 0 14px 30px #3c411866;
+  transition: transform .35s var(--wave);
 }
 
 .chat:hover {
-  background: #0757d9;
-  box-shadow: 0 22px 50px rgba(8, 102, 255, 0.34), 0 10px 22px rgba(42, 47, 26, 0.18);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .icon {
@@ -141,7 +139,8 @@
   place-items: center;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: #fffef7;
+  color: var(--forest);
 }
 
 .icon svg {
@@ -159,8 +158,8 @@
 }
 
 .text strong {
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .text span {
@@ -173,7 +172,7 @@
   position: absolute;
   inset: -5px;
   border-radius: 999px;
-  border: 1px solid rgba(8, 102, 255, 0.32);
+  border: 2px solid var(--forest);
   animation: messengerPulse 2.2s ease-out infinite;
   pointer-events: none;
 }
@@ -184,10 +183,14 @@
   100% { transform: scale(1.15); opacity: 0; }
 }
 
+@media (max-width: 900px) {
+  .wrap { bottom: 18px; right: 14px; }
+}
+
 @media (max-width: 620px) {
   .wrap {
-    right: 16px;
-    bottom: 16px;
+    right: 12px;
+    bottom: 14px;
   }
 
   .chat {

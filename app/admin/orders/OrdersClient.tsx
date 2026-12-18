@@ -14,7 +14,7 @@ const STATUSES: { value: OrderStatus | "all"; label: string }[] = [
   { value: "cancelled", label: "Cancelled" },
 ];
 const STATUS_COLOR: Record<string, string> = {
-  new: "#DCFCE7", processing: "#FEF9C3",
+  new: "#89c53f", processing: "#FEF9C3",
   out_for_delivery: "#DBEAFE", delivered: "#D1FAE5", cancelled: "#FEE2E2",
 };
 const EXPORT_FIELDS = [
