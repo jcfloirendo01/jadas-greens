@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./OrderForm.module.css";
 
 interface Props { onClose: () => void; }
@@ -65,7 +66,8 @@ export default function OrderForm({ onClose }: Props) {
     }
   }
 
-  return (
+  // rendered on <body> so it sits above the fixed dock, order tag and chat button
+  return createPortal(
     <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className={styles.modal} data-lenis-prevent>
         <button className={styles.close} onClick={onClose} aria-label="Close">✕</button>
@@ -73,13 +75,13 @@ export default function OrderForm({ onClose }: Props) {
         {status === "success" ? (
           <div className={styles.success}>
             <div className={styles.successIcon}>🌱</div>
-            <h3>Order received!</h3>
+            <h3 className="display">Order received!</h3>
             <p>Thanks, {name}! We&apos;ll harvest your Olmetie and deliver it to you soon. We&apos;ll confirm via a call to {phone}.</p>
-            <button className="pill leaf" onClick={onClose}>Done</button>
+            <button className="pill dark" onClick={onClose}>Done</button>
           </div>
         ) : (
           <form onSubmit={submit}>
-            <h3 className={styles.h3}>Place Your Order</h3>
+            <h3 className={`display ${styles.h3}`}>Your order</h3>
             <p className={styles.sub}>We&apos;ll confirm by call and deliver same-day within Gran Seville.</p>
 
             <div className={styles.field}>
@@ -140,14 +142,14 @@ export default function OrderForm({ onClose }: Props) {
             {status === "error" && <p className={styles.err}>Something went wrong. Please call us directly at 0976 092 0033.</p>}
 
             <div className={styles.footer}>
-              <button type="submit" className="pill leaf" disabled={status === "loading"} style={{ fontSize:15, padding:"14px 28px" }}>
+              <button type="submit" className="pill dark" disabled={status === "loading"}>
                 {status === "loading" ? "Sending…" : `Confirm Order · ₱${total}`}
               </button>
-              <span style={{ fontSize:12, color:"var(--ink-soft)" }}>We&apos;ll call to confirm</span>
+              <span className={`hand ${styles.confirm}`}>we&apos;ll call to confirm</span>
             </div>
           </form>
         )}
       </div>
     </div>
-  );
+  , document.body);
 }

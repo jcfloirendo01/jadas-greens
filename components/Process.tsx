@@ -10,24 +10,22 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="how" style={{ paddingTop: 0 }}>
+    <section id="how" className={`band band-forest ${styles.section}`}>
       <div className="wrap">
-        <div className={styles.process}>
-          <div data-process-head>
-            <span className="mono" style={{ color: "var(--ink-soft)" }}>004 — How we grow</span>
-            <h2 className={`section-title ${styles.title}`}>
-              Soil-free,<br /><span className="green">fuss-free.</span>
-            </h2>
-          </div>
-          <div className={styles.steps}>
-            {steps.map((s) => (
-              <div key={s.n} className={styles.step} data-step>
-                <div className={styles.num}>{s.n}</div>
-                <h3 className={styles.stepTitle}>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
-            ))}
-          </div>
+        <div className={styles.head} data-process-head>
+          <span className="kicker">04 — How we grow</span>
+          <h2 className="section-title">Soil-free,<br />fuss-free.</h2>
+          <p className={`hand ${styles.note}`}>five steps, zero dirt</p>
+        </div>
+        <div className={styles.steps}>
+          {steps.map((s, i) => (
+            <div key={s.n} className={styles.step} data-step style={{ ["--r" as string]: ["-3deg", "2deg", "-1.5deg", "2.5deg", "-2deg"][i] }}>
+              <i className="tape" style={{ top: -15, left: 30, transform: "rotate(-5deg)" }} />
+              <div className={styles.num}>{s.n}</div>
+              <h3 className={styles.stepTitle}>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

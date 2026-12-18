@@ -1,13 +1,15 @@
+/* sticker-style cursor: a yellow dot with a forest rim, trailed by a dashed ring.
+   Both carry a contrasting edge so they read on lime and on forest sections. */
 .dot {
   position: fixed;
   top: 0; left: 0;
-  width: 8px; height: 8px;
+  width: 10px; height: 10px;
   border-radius: 50%;
-  background: var(--leaf);
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--forest);
   pointer-events: none;
   z-index: 9999;
   transform: translate(-100px, -100px);
-  mix-blend-mode: multiply;
 }
 
 .ring {
@@ -15,20 +17,21 @@
   top: 0; left: 0;
   width: 40px; height: 40px;
   border-radius: 50%;
-  border: 1.5px solid var(--olive);
+  border: 2px dashed var(--forest);
+  box-shadow: 0 0 0 2px #b6fe0080;
   pointer-events: none;
   z-index: 9998;
   transform: translate(-100px, -100px);
-  transition: width 0.35s ease, height 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  transition: width .35s var(--wave), height .35s var(--wave), background .35s ease, border-color .35s;
 }
 
 .ring.grow {
   width: 60px;
   height: 60px;
-  border-color: var(--leaf);
-  background: rgba(95, 164, 50, 0.1);
+  border-style: solid;
+  background: #ffdc1355;
 }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .dot, .ring { display: none; }
 }

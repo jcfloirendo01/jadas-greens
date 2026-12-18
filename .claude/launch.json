@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "greens", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3000"], "port": 3000 },
+    { "name": "bites", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "D:/Sites/jadas-bites", "run", "dev"], "port": 3100 }
+  ]
+}

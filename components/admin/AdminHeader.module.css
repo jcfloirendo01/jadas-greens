@@ -1,12 +1,15 @@
 .header {
-  height: 60px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
   padding: 0 32px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule-soft);
+  background-color: var(--lime);
+  background-image: var(--tex);
+  background-size: 512px 512px;
+  background-blend-mode: multiply;
+  border-bottom: 3px solid var(--forest);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -16,20 +19,22 @@
 .hamburger {
   display: none;
   flex-direction: column;
-  gap: 5px;
-  background: none;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 40px; height: 40px;
+  background: var(--forest);
   border: none;
+  border-radius: 50%;
   cursor: pointer;
-  padding: 4px;
   margin-right: auto;
 }
 .hamburger span {
   display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--olive);
+  width: 18px;
+  height: 2.5px;
+  background: var(--lime);
   border-radius: 2px;
-  transition: all .2s;
 }
 
 .right {
@@ -39,9 +44,9 @@
 }
 
 .divider {
-  width: 1px;
+  width: 2px;
   height: 28px;
-  background: var(--rule);
+  background: #01390033;
 }
 
 .user {
@@ -51,30 +56,30 @@
 }
 
 .avatar {
-  width: 34px; height: 34px;
+  width: 36px; height: 36px;
   border-radius: 50%;
-  background: var(--olive);
-  color: var(--cream);
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
+  background: var(--forest);
+  color: var(--lime);
+  font-family: var(--f-display), sans-serif;
+  font-weight: 900;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transform: rotate(-6deg);
 }
 
 .userInfo { display: flex; flex-direction: column; }
 .userLabel {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px; text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--forest); opacity: .7;
 }
 .userEmail {
-  font-size: 13px; font-weight: 600;
-  color: var(--ink);
-  max-width: 180px;
+  font-size: 13px; font-weight: 700;
+  color: var(--forest);
+  max-width: 200px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
@@ -83,5 +88,5 @@
   .hamburger { display: flex; }
   .userInfo { display: none; }
   .divider { display: none; }
-  .avatar { width: 30px; height: 30px; font-size: 12px; }
+  .avatar { width: 32px; height: 32px; font-size: 16px; }
 }

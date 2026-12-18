@@ -42,20 +42,20 @@ export default function GSAPAnimations() {
         )
         .fromTo(
           "[data-hero-meta]",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.7 },
-          0.95
+          { opacity: 0, scale: 0.6 },
+          { clearProps: "transform", opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)", stagger: 0.08 },
+          0.9
         )
         .fromTo(
           "[data-hero-card]",
-          { opacity: 0, x: 56, rotationY: 6 },
-          { opacity: 1, x: 0, rotationY: 0, duration: 1.1, ease: "power3.out" },
-          0.3
+          { opacity: 0, yPercent: 40, rotation: -12 },
+          { clearProps: "transform", opacity: 1, yPercent: 0, rotation: 0, duration: 1.2, ease: "back.out(1.4)" },
+          0.5
         )
         .fromTo(
           "[data-hero-bubble]",
           { scale: 0, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)", stagger: 0.14 },
+          { clearProps: "transform", scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)", stagger: 0.14 },
           0.95
         );
 
@@ -63,7 +63,7 @@ export default function GSAPAnimations() {
       gsap.fromTo(
         "[data-about-tag]",
         { opacity: 0, x: -24 },
-        {
+        { clearProps: "transform",
           opacity: 1, x: 0, duration: 0.7, ease: "power3.out",
           scrollTrigger: { trigger: "[data-about-tag]", start: "top 85%" },
         }
@@ -90,7 +90,7 @@ export default function GSAPAnimations() {
       gsap.fromTo(
         "[data-about-visual]",
         { opacity: 0, scale: 0.88 },
-        {
+        { clearProps: "transform",
           opacity: 1, scale: 1, duration: 1.1, ease: "power3.out",
           scrollTrigger: { trigger: "[data-about-visual]", start: "top 78%" },
         }
@@ -128,7 +128,7 @@ export default function GSAPAnimations() {
       gsap.fromTo(
         "[data-variety-card]",
         { opacity: 0, y: 64 },
-        {
+        { clearProps: "transform",
           opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.15,
           scrollTrigger: { trigger: "[data-variety-card]", start: "top 82%" },
         }
@@ -146,9 +146,9 @@ export default function GSAPAnimations() {
 
       gsap.fromTo(
         "[data-step]",
-        { opacity: 0, x: -32 },
-        {
-          opacity: 1, x: 0, duration: 0.75, ease: "power3.out", stagger: 0.1,
+        { opacity: 0, y: 60, scale: 0.9 },
+        { clearProps: "transform",
+          opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "back.out(1.4)", stagger: 0.1,
           scrollTrigger: { trigger: "[data-step]", start: "top 82%" },
         }
       );

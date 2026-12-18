@@ -4,24 +4,22 @@ import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`band band-forest ${styles.footer}`}>
       <div className="wrap">
+        <h2 className={`display ${styles.huge}`}>Jada&apos;s Greens</h2>
         <div className={styles.grid}>
           <div>
-            <div className={styles.brand}>
-              <Image src="/assets/logo-circle.png" alt="" width={64} height={64} />
-              <span className={styles.name}>Jada&apos;s Greens</span>
-            </div>
+            <Image className={styles.badge} src="/assets/logo-circle.png" alt="Jada's Greens logo" width={150} height={150} />
             <p>A small hydroponic lettuce farm in Cabuyao, Laguna. Hydroponically grown, family run, and supervised by one very dedicated french bulldog. Est. 2024.</p>
           </div>
           <div className={styles.colVisit}>
-            <h5 className="mono">Visit</h5>
+            <h3 className="display">Visit</h3>
             <p className={styles.visitPara}>Block 10B Lot 7, Almeria St., Gran Seville, Banlic, Cabuyao, Laguna, Philippines</p>
           </div>
           <div className={styles.colContact}>
-            <h5 className="mono">Contact</h5>
+            <h3 className="display">Contact</h3>
             <ul>
-              <li><Link href="tel:09760920033">📞 0976 092 0033</Link></li>
+              <li><Link href="tel:09760920033">0976 092 0033</Link></li>
               <li>
                 <Link href="https://www.facebook.com/people/Jadas-Greens/61568664689559/" target="_blank" rel="noopener" className={styles.fbLink}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -33,7 +31,7 @@ export default function Footer() {
             </ul>
           </div>
           <div className={styles.colSite}>
-            <h5 className="mono">Site</h5>
+            <h3 className="display">Site</h3>
             <ul>
               <li><Link href="#about">Our Farm</Link></li>
               <li><Link href="#varieties">Lettuce</Link></li>
@@ -44,7 +42,7 @@ export default function Footer() {
         </div>
         <div className={styles.bottom}>
           <span className="mono">© 2026 Jada&apos;s Greens · Cabuyao, Laguna</span>
-          <span className="mono">Hydroponically Grown · Est. 2024</span>
+          <span className="hand">grown with love (and a frenchie) ♥</span>
         </div>
       </div>
     </footer>

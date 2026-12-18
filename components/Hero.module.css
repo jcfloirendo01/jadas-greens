@@ -1,79 +1,89 @@
-.hero { padding: 56px 0 48px; }
-.eyebrow {
-  display: flex; gap: 18px; align-items: center;
-  color: var(--ink-soft); margin-bottom: 32px;
+.hero {
+  --plate-w: min(clamp(280px, 32vw, 520px), 46vh);
+  position: relative; z-index: 3;
+  min-height: 100svh;
+  padding: 9vh 5vw calc(var(--plate-w) * .55 + 6vh);
+  text-align: center; color: var(--forest);
+  overflow-x: clip;
 }
-.dash { width: 28px; height: 1px; background: var(--ink-soft); display: inline-block; }
+.clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.lead {
+  display: flex; align-items: center; justify-content: center; gap: 1.4vw;
+  font-family: var(--f-display), sans-serif; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(22px, 3vw, 44px); line-height: 1;
+}
+.badge {
+  width: min(clamp(80px, 8.5vw, 132px), 15vh); height: auto;
+  border-radius: 50%; background: #fffdf6;
+  transform: rotate(-6deg);
+  box-shadow: 0 0 0 5px var(--forest), 0 8px 0 5px #01390022;
+  transition: transform .5s var(--wave);
+}
+.badge:hover { transform: rotate(8deg) scale(1.08); }
+
 .h1 {
-  font-family: 'Sergio Trendy', 'Bricolage Grotesque', sans-serif;
-  font-weight: 800;
-  font-size: clamp(56px, 8.4vw, 124px);
-  line-height: 0.92; letter-spacing: -0.025em;
-  margin: 0 0 36px; text-transform: uppercase; color: var(--olive);
+  font-size: min(clamp(64px, 10.5vw, 196px), 17vh);
+  margin: 2vh 0 0;
 }
-.green { color: var(--leaf); }
-.grid {
-  display: grid; grid-template-columns: 1.1fr 1fr;
-  gap: 48px; align-items: stretch;
-}
-.left { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.sub { max-width: 520px; font-size: 17px; color: var(--ink-soft); }
-.lead { color: var(--ink); font-size: 20px; display: block; margin-bottom: 14px; font-weight: 500; }
-.meta {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
-  padding-top: 28px; border-top: 1px solid var(--rule);
-}
-.metaKey { color: var(--ink-soft); margin-bottom: 6px; }
-.metaVal { font-family: 'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; color:var(--olive); }
-
-/* Card */
-.card {
-  position: relative; border-radius: 8px; overflow: hidden;
-  background: radial-gradient(circle at 75% 30%, var(--leaf-bg-2) 0%, var(--leaf-bg) 45%, #1F5A1D 100%);
-  color: var(--cream); padding: 40px; min-height: 540px;
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-.ghost {
-  position: absolute; top: 24px; left: -8px;
-  font-family: 'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:800;
-  font-size: 180px; line-height: 0.85;
-  color: rgba(255,255,255,0.07); letter-spacing: -0.03em;
-  pointer-events: none; text-transform: uppercase; white-space: nowrap;
-}
-.cardTop { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
-.badge { background: var(--cream); border-radius: 999px; padding: 6px 8px; }
-.priceCircles {
-  position: absolute; right: 36px; top: 37%; transform: translateY(-50%);
-  z-index: 3; display: flex; flex-direction: column; gap: 18px; align-items: flex-end;
-}
-.bubble {
-  width: 150px; height: 150px; border-radius: 50%;
-  background: rgba(255,255,255,0.18); border: 2px dashed rgba(255,255,255,0.65);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; backdrop-filter: blur(2px);
-}
-.bubbleBig { font-family:'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:800; font-size:32px; line-height:1; color:var(--cream); }
-.bubbleLbl { font-size:12px; letter-spacing:0.08em; margin-top:6px; opacity:0.95; }
-.bubbleSmall { width: 120px; height: 120px; }
-.bubbleSmall .bubbleBig { font-size: 26px; }
-.cardBottom { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
-.cardH2 { font-family:'Sergio Trendy','Bricolage Grotesque',sans-serif; font-weight:800; font-size:56px; line-height:0.95; margin:0; color:var(--cream); text-transform:uppercase; letter-spacing:-0.02em; }
-.cardDesc { margin-top:12px; max-width:36ch; color:rgba(255,253,246,0.88); font-size:14px; line-height:1.5; }
-.freeDeliv { background:var(--cream); color:var(--olive); border-radius:8px; padding:14px 16px; text-align:center; min-width:120px; flex-shrink:0; font-size:11px; }
-.ico { width:36px; height:24px; margin:0 auto 8px; background:var(--olive); border-radius:3px; position:relative; }
-.ico::before { content:''; position:absolute; right:-10px; top:4px; width:12px; height:16px; background:var(--olive); border-radius:0 3px 3px 0; }
-.ico::after { content:''; position:absolute; left:4px; bottom:-4px; width:8px; height:8px; background:var(--cream); border:2px solid var(--olive); border-radius:50%; box-shadow:22px 0 0 -2px var(--cream),22px 0 0 0 var(--olive); }
-.freeLbl { background:var(--leaf); color:var(--cream); padding:4px 10px; border-radius:999px; font-weight:700; font-size:11px; letter-spacing:0.1em; display:inline-block; }
-
-/* Line-reveal wrappers for GSAP text animation */
-.lineWrap { overflow: hidden; display: block; }
+.lineWrap { display: block; overflow: hidden; overflow: clip; overflow-clip-margin: .1em; }
 .line { display: block; }
 
-@media (max-width: 1000px) {
-  .grid { grid-template-columns: 1fr; gap: 36px; }
-  .priceCircles { right: 16px; }
-  .bubble { width:110px; height:110px; }
-  .bubbleBig { font-size:22px; }
-  .card { padding:28px; min-height:480px; }
-  .cardH2 { font-size:38px; }
+.sub { max-width: 560px; margin: 22px auto 0; font-size: 18px; font-weight: 500; line-height: 1.5; }
+.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+
+/* handwritten notes */
+.noteL, .noteR { position: absolute; z-index: 4; margin: 0; font-size: clamp(18px, 1.6vw, 26px); line-height: 1.15; color: var(--forest); }
+.noteL { left: 9%; bottom: calc(26vh + 40px); transform: rotate(-8deg); }
+.noteL svg { display: block; margin: 6px 0 0 60%; }
+.noteR { right: 9%; bottom: calc(26vh + 50px); transform: rotate(6deg); }
+
+/* forest hill the lettuce sits in */
+.hill {
+  position: absolute; left: -10%; right: -10%; bottom: 0; height: 26vh;
+  background-color: var(--forest);
+  border-radius: 50% 50% 0 0 / 85% 85% 0 0;
+}
+.plate {
+  position: absolute; left: 50%; bottom: calc(var(--plate-w) * -.34); width: var(--plate-w); aspect-ratio: 1;
+  transform: translateX(-50%); z-index: 2;
+}
+.plateDisc {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffdf6 0 55%, #f1ead3 72%, #e4d9b5 100%);
+  box-shadow: 0 30px 40px #00000055, inset 0 0 0 10px #fffdf6, inset 0 0 0 12px #01390018;
+}
+.head {
+  position: absolute; left: 50%; top: 46%; width: 78%; height: auto;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  filter: drop-shadow(0 16px 14px #0139004d);
+}
+.s1, .s2 { position: absolute; z-index: 3; }
+.s1 { width: 112px; height: 112px; top: 2%; right: -14%; font-size: 15px; }
+.s2 { width: 118px; height: 118px; top: 18%; left: -18%; font-size: 15px; background: var(--lime); box-shadow: 0 0 0 6px var(--lime), 0 10px 18px #0003; transform: rotate(-10deg); }
+.big { font-size: 30px; font-weight: 900; }
+
+.floaty { position: absolute; height: auto; filter: drop-shadow(0 14px 14px #01390055); }
+.f1 { width: clamp(90px, 9vw, 150px); left: 3%; top: 18%; transform: rotate(-14deg); }
+.f2 { width: clamp(90px, 9vw, 150px); right: 3%; top: 14%; transform: rotate(12deg); }
+.f3 { width: clamp(70px, 7vw, 120px); left: 7%; top: 52%; transform: rotate(10deg); }
+.f4 { width: clamp(80px, 8vw, 130px); right: 7%; top: 50%; transform: rotate(-8deg); }
+
+@media (max-width: 900px) {
+  .hero { --plate-w: min(70vw, 40vh); padding-top: 12vh; }
+  .h1 { font-size: 13vw; }
+  .noteL, .noteR { display: none; }
+  .hill { height: 20vh; }
+  .f3, .f4 { display: none; }
+  .f1 { left: -6vw; top: 3vh; width: 22vw; }
+  .f2 { right: -6vw; top: 8vh; width: 22vw; }
+}
+@media (max-width: 600px) {
+  .hero { --plate-w: 64vw; min-height: 0; padding-top: 14vh; padding-bottom: calc(var(--plate-w) * .66 + 18vh); }
+  .lead { gap: 10px; font-size: 22px; }
+  .badge { width: 76px; }
+  .sub { font-size: 16px; }
+  .s1 { width: 84px; height: 84px; right: -16%; font-size: 12px; }
+  .s2 { width: 88px; height: 88px; left: -18%; font-size: 12px; }
+  .big { font-size: 22px; }
 }

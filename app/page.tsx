@@ -15,9 +15,9 @@ export default function Home() {
     <>
       <Nav />
       <Hero />
-      <Marquee />
       <About />
       <StatsStrip />
+      <Marquee />
       <Varieties />
       <PricingBlock />
       <Process />

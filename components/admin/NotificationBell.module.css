@@ -55,7 +55,7 @@
   background: var(--cream);
   border: 1px solid var(--rule-soft);
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(42,47,26,0.12);
+  box-shadow: 0 8px 32px rgba(1,57,0,0.12);
   z-index: 200;
   overflow: hidden;
 }
@@ -66,7 +66,7 @@
   border-bottom: 1px solid var(--rule-soft);
 }
 .dropTitle {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--f-body), sans-serif;
   font-size: 11px; font-weight: 500;
   text-transform: uppercase; letter-spacing: 0.1em;
   color: var(--ink-soft);
@@ -74,7 +74,7 @@
 .dropCount {
   font-size: 11px; font-weight: 700;
   color: var(--leaf);
-  background: rgba(95,164,50,0.12);
+  background: rgba(1,57,0,0.12);
   padding: 2px 8px; border-radius: 999px;
 }
 
@@ -100,7 +100,7 @@
 }
 .itemBody { flex: 1; min-width: 0; }
 .itemName { font-weight: 600; font-size: 13px; color: var(--ink); }
-.itemMeta { font-size: 11px; color: var(--ink-soft); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.itemMeta { font-size: 11px; color: var(--ink-soft); margin-top: 2px; font-family: var(--f-body), sans-serif; }
 
 .empty { padding: 24px 16px; text-align: center; color: var(--ink-soft); font-size: 13px; }
 
@@ -109,5 +109,15 @@
   font-size: 11px; color: var(--ink-soft);
   border-top: 1px solid var(--rule-soft);
   text-align: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--f-body), sans-serif;
 }
+
+
+/* ── Jada's Bites skin ── */
+.bell { border-radius: 50%; border: 0; background: var(--forest); color: var(--lime); width: 40px; height: 40px; transition: transform .35s var(--wave); }
+.bell:hover { color: var(--lime); transform: rotate(-10deg) scale(1.08); }
+.ringing { background: var(--red) !important; color: #fff !important; }
+.badge { background: var(--yellow); color: var(--forest); font-weight: 900; border-color: var(--lime); }
+.dropdown { border: 0; border-radius: 10px; background: #fffdf6; box-shadow: 0 2px 0 #0000000d, 0 24px 44px -16px #01390088; }
+.item:hover, .item:focus-visible { background: #efffc4; }
+.itemName { font-weight: 700; color: var(--forest); }

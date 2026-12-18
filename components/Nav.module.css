@@ -1,79 +1,52 @@
-.nav {
-  position: sticky; top: 0; z-index: 50;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule-soft);
+.topNote {
+  position: fixed; top: 18px; left: 20px; z-index: 60;
+  font-weight: 700; font-size: 12px; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--forest);
+  padding-left: 12px; max-width: 240px;
+  background: linear-gradient(var(--forest) 50%, transparent 0) 0 0 / 2px 5px repeat-y;
+  transition: opacity .4s, transform .4s;
 }
-.row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: 14px 40px;
-  gap: 24px;
-  max-width: 1340px;
-  margin: 0 auto;
+.hide { opacity: 0; transform: translateY(-20px); pointer-events: none; }
+.phone { display: block; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
+
+.tag {
+  position: fixed; top: 0; right: 24px; z-index: 80;
+  width: 104px; padding: 30px 0 20px; background: #fffdf6; color: var(--forest);
+  font-family: var(--f-display), sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; text-align: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 88%, 50% 100%, 25% 88%, 0 100%);
+  filter: drop-shadow(0 6px 10px #01390033);
+  transition: padding .4s var(--wave);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
-.brand {
-  display: flex; align-items: center; gap: 12px;
-  font-family: 'Sergio Trendy', 'Bricolage Grotesque', sans-serif;
-  font-weight: 800; font-size: 20px;
-  color: var(--olive);
-  text-transform: uppercase; letter-spacing: 0.01em;
-  text-decoration: none;
+.tag:hover { padding-top: 46px; }
+.tagDot {
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px;
+  background: var(--forest); color: var(--lime); border-radius: 99px; font-size: 15px; padding: 0 8px;
 }
-.links {
-  display: flex; gap: 30px; justify-content: center;
+
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 18px; z-index: 70; margin-inline: auto; width: fit-content; max-width: calc(100vw - 20px);
+  display: flex; gap: 4px; padding: 6px; border-radius: 99px;
+  background: var(--forest); box-shadow: 0 10px 30px #01390055;
 }
-.links a {
-  font-size: 14px; color: var(--olive); font-weight: 500;
+.dock a {
+  color: var(--lime); padding: 10px 16px; border-radius: 99px; white-space: nowrap;
+  font-family: var(--f-display), sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase; letter-spacing: .02em;
+  transition: background .25s, color .25s;
 }
-.links a:hover { color: var(--leaf); }
-.cta {
-  justify-self: end;
-  display: flex; align-items: center; gap: 16px;
+.dock a:hover { background: var(--lime); color: var(--forest); }
+.dock .home { background: var(--lime); color: var(--forest); }
+.dock .order { background: var(--yellow); color: var(--forest); }
+
+@media (max-width: 900px) {
+  .topNote { display: none; }
+  .dock { overflow-x: auto; scrollbar-width: none; gap: 0; }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock a { padding: 9px 10px; font-size: 14px; }
+  .dock .order { display: none; }
+  .tag { right: 12px; width: 84px; font-size: 15px; padding: 22px 0 16px; }
 }
-@media (max-width: 1000px) {
-  .links { display: none; }
-  .row { grid-template-columns: 1fr auto; padding: 12px 20px; }
-}
-.phone {
-  display: flex; align-items: center; gap: 8px;
-  min-height: 38px;
-  padding: 8px 12px 8px 10px;
-  border: 1px solid var(--rule-soft);
-  border-radius: 999px;
-  color: var(--olive); text-decoration: none;
-  background: rgba(255,253,246,0.72);
-  transition: background .2s, border-color .2s, color .2s, transform .2s;
-}
-.phone:hover { color: var(--leaf); border-color: rgba(95,164,50,0.28); background: var(--cream); transform: translateY(-1px); }
-.phoneIcon {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: rgba(95,164,50,0.12);
-  color: var(--leaf);
-}
-.phoneIcon svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-  fill: currentColor;
-}
-@media (max-width: 640px) {
-  .row { padding: 10px 16px; }
-  .brandText { display: none; }
-  .phoneNum { display: none; }
-  .phone {
-    width: 36px; height: 36px;
-    min-height: 36px;
-    padding: 0;
-    justify-content: center;
-    background: rgba(95,164,50,0.12);
-    border-color: rgba(95,164,50,0.22);
-    border-radius: 50%;
-  }
-  .phoneIcon { background: transparent; }
+@media (max-width: 600px) {
+  .tag { width: 70px; font-size: 13px; padding: 16px 0 12px; right: 10px; }
+  .tagDot { height: 22px; font-size: 12px; }
 }

@@ -6,7 +6,7 @@ import styles from "./dashboard.module.css";
 import adminStyles from "./admin.module.css";
 
 const STATUS_COLORS: Record<string, string> = {
-  new: "#DCFCE7", processing: "#FEF9C3",
+  new: "#b6fe00", processing: "#FEF9C3",
   out_for_delivery: "#DBEAFE", delivered: "#D1FAE5", cancelled: "#FEE2E2",
 };
 const STATUS_TEXT: Record<string, string> = {

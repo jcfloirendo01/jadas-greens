@@ -2,7 +2,7 @@ import styles from "./StatsStrip.module.css";
 
 export default function StatsStrip() {
   return (
-    <div className="wrap">
+    <div className={`tex ${styles.outer}`}>
       <div className={styles.strip}>
         <div className={styles.cell} data-stat>
           <div className={styles.num}>1<span className={styles.small}>variety</span></div>
